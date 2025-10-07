@@ -21,6 +21,9 @@ export default class Debug {
 
         Debug.instance = this
 
+        // Always show coordinate display
+        this.coordinateDisplay = new CoordinateDisplay()
+
         if (location.hash === '#debug') {
             this.activate()
         }
