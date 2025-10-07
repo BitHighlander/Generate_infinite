@@ -46,6 +46,7 @@ export default class Game {
     update() {
         this.state.update()
         this.view.update()
+        this.debug.update()
 
         window.requestAnimationFrame(() => {
             this.update()

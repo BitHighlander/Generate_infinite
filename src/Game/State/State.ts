@@ -6,6 +6,7 @@ import Sun from './Sun'
 import Player from './Player'
 import Terrains from './Terrains'
 import Chunks from './Chunks'
+import { HexGrid } from '../Utils/HexGrid'
 
 export default class State {
     static instance: State
@@ -18,6 +19,7 @@ export default class State {
     player!: Player
     terrains!: Terrains
     chunks!: Chunks
+    hexGrid!: HexGrid
 
     static getInstance() {
         return State.instance
@@ -37,6 +39,7 @@ export default class State {
         this.sun = new Sun()
         this.player = new Player()
         this.terrains = new Terrains()
+        this.hexGrid = new HexGrid(64, 'flat')
         this.chunks = new Chunks()
     }
 

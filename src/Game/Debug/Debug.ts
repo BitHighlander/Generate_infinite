@@ -1,11 +1,13 @@
 import Stats from './Stats'
 import UI from './UI'
+import CoordinateDisplay from './CoordinateDisplay'
 
 export default class Debug {
     static instance: Debug
 
     ui!: UI
     stats!: Stats
+    coordinateDisplay!: CoordinateDisplay
     active: boolean = false
 
     static getInstance() {
@@ -32,5 +34,12 @@ export default class Debug {
         this.active = true
         this.ui = new UI()
         this.stats = new Stats()
+        this.coordinateDisplay = new CoordinateDisplay()
+    }
+
+    update() {
+        if (this.coordinateDisplay) {
+            this.coordinateDisplay.update()
+        }
     }
 }
